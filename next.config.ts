@@ -1,14 +1,11 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
   output: 'standalone',
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: '**.supabase.co' },
     ],
-  },
-  i18n: {
-    locales: ['es', 'en'],
-    defaultLocale: 'es',
   },
 };
 
