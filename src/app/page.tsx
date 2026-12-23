@@ -1,4 +1,5 @@
 import { supabase, Product } from '@/lib/supabase';
+import ProductCard from '@/components/ProductCard';
 
 export default async function Home() {
   const { data: products, error } = await supabase
@@ -22,36 +23,8 @@ export default async function Home() {
       </p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {(products as Product[]).map((p) => (
-          <article
-            key={p.id}
-            className="bg-white rounded-xl shadow hover:shadow-lg transition p-4 border"
-          >
-            <span className="text-xs font-semibold text-yellow-700 bg-yellow-50 px-2 py-1 rounded">
-              {p.route}
-            </span>
-            <h2 className="text-xl font-bold mt-2">{p.name_es}</h2>
-            <p className="text-sm text-gray-500 italic">{p.name_en}</p>
-            <p className="text-sm text-gray-600 mt-1 line-clamp-2">
-              {p.description_es}
-            </p>
-            <div className="flex justify-between items-center mt-4">
-              <span className="text-2xl font-bold text-blue-700">
-                {p.price_bs} Bs
-              </span>
-              <span className="text-xs text-gray-500">
-                ${p.price_usd} USD · {p.weight_kg} kg
-              </span>
-            </div>
-            <p className="text-xs mt-2 text-gray-500">
-              Stock: {p.stock}{' '}
-              {p.stock <= 2 && (
-                <span className="text-red-600 font-semibold">
-                  · ¡Últimas piezas!
-                </span>
-              )}
-            </p>
-          </article>
+        {(products as Product[]).map((p, i) => (
+          <ProductCard key={p.id} p={p} i={i} />
         ))}
       </div>
     </main>
